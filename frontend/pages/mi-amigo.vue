@@ -325,35 +325,26 @@ async function handleSaveProfile() {
       </div>
 
       <form class="space-y-4" @submit.prevent="handleSaveProfile">
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label class="block text-xs font-extrabold text-[#1A241E] mb-1">Polera</label>
-            <input
-              v-model="profileForm.shirt_size"
-              type="text"
-              placeholder="Ej: M, L"
-              class="w-full px-3 py-3 rounded-xl bg-[#F8F5EE] border-2 border-[#D8C7B0] text-base font-bold text-center focus:outline-none focus:border-[#245842]"
-            />
-          </div>
-          <div>
-            <label class="block text-xs font-extrabold text-[#1A241E] mb-1">Pantalón</label>
-            <input
-              v-model="profileForm.pants_size"
-              type="text"
-              placeholder="Ej: 42"
-              class="w-full px-3 py-3 rounded-xl bg-[#F8F5EE] border-2 border-[#D8C7B0] text-base font-bold text-center focus:outline-none focus:border-[#245842]"
-            />
-          </div>
-          <div>
-            <label class="block text-xs font-extrabold text-[#1A241E] mb-1">Calzado</label>
-            <input
-              v-model="profileForm.shoe_size"
-              type="text"
-              placeholder="Ej: 39"
-              class="w-full px-3 py-3 rounded-xl bg-[#F8F5EE] border-2 border-[#D8C7B0] text-base font-bold text-center focus:outline-none focus:border-[#245842]"
-            />
-          </div>
-        </div>
+        <SizeSelector
+          v-model="profileForm.shirt_size"
+          label="Polera / Camisa"
+          :options="['XS', 'S', 'M', 'L', 'XL', 'XXL']"
+          placeholder="Ej: XXXL, 16, etc."
+        />
+
+        <SizeSelector
+          v-model="profileForm.pants_size"
+          label="Pantalón / Jeans"
+          :options="['36 / XS', '38 / S', '40 / M', '42 / L', '44 / XL', '46+']"
+          placeholder="Ej: 48, 50, etc."
+        />
+
+        <SizeSelector
+          v-model="profileForm.shoe_size"
+          label="Calzado (Número)"
+          :options="['36', '37', '38', '39', '40', '41', '42', '43', '44+']"
+          placeholder="Ej: 35, 45, 46, etc."
+        />
 
         <div>
           <label class="block text-sm font-extrabold text-[#1A241E] mb-1">

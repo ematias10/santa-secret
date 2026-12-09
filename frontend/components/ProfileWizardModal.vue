@@ -164,77 +164,32 @@ async function saveWizardProfile() {
 
       <!-- Contenido de cada paso con botones táctiles -->
       <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-5">
-        <!-- PASO 1: TALLAS CON BOTONES GRANDES (48px de alto) -->
+        <!-- PASO 1: TALLAS CON BOTONES GRANDES Y OPCIÓN "OTRA" -->
         <div v-if="currentStep === 1" class="space-y-4">
           <p class="text-sm font-semibold text-[#4E5E55]">
-            Toca tu talla en cada categoría para seleccionarla:
+            Toca tu talla en cada categoría o elige "Otra" para escribirla:
           </p>
 
-          <div>
-            <label class="block text-xs font-extrabold text-[#1A241E] uppercase mb-1.5">
-              Polera / Camisa / Chaqueta
-            </label>
-            <div class="flex flex-wrap gap-2">
-              <button
-                v-for="size in shirtSizeOptions"
-                :key="size"
-                type="button"
-                class="px-4 py-2.5 rounded-xl text-sm font-extrabold border-2 transition-all cursor-pointer"
-                :class="
-                  form.shirt_size === size
-                    ? 'bg-[#245842] border-[#183F2F] text-white shadow-md scale-105'
-                    : 'bg-white border-[#D8C7B0] text-[#1A241E] hover:bg-[#EFE8DC]'
-                "
-                @click="form.shirt_size = form.shirt_size === size ? '' : size"
-              >
-                {{ size }}
-              </button>
-            </div>
-          </div>
+          <SizeSelector
+            v-model="form.shirt_size"
+            label="Polera / Camisa / Chaqueta"
+            :options="shirtSizeOptions"
+            placeholder="Ej: XXXL, 16, etc."
+          />
 
-          <div>
-            <label class="block text-xs font-extrabold text-[#1A241E] uppercase mb-1.5">
-              Pantalón / Jeans
-            </label>
-            <div class="flex flex-wrap gap-2">
-              <button
-                v-for="size in pantsSizeOptions"
-                :key="size"
-                type="button"
-                class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold border-2 transition-all cursor-pointer"
-                :class="
-                  form.pants_size === size
-                    ? 'bg-[#245842] border-[#183F2F] text-white shadow-md scale-105'
-                    : 'bg-white border-[#D8C7B0] text-[#1A241E] hover:bg-[#EFE8DC]'
-                "
-                @click="form.pants_size = form.pants_size === size ? '' : size"
-              >
-                {{ size }}
-              </button>
-            </div>
-          </div>
+          <SizeSelector
+            v-model="form.pants_size"
+            label="Pantalón / Jeans"
+            :options="pantsSizeOptions"
+            placeholder="Ej: 48, 50, etc."
+          />
 
-          <div>
-            <label class="block text-xs font-extrabold text-[#1A241E] uppercase mb-1.5">
-              Calzado (Número / Talla)
-            </label>
-            <div class="flex flex-wrap gap-2">
-              <button
-                v-for="size in shoeSizeOptions"
-                :key="size"
-                type="button"
-                class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold border-2 transition-all cursor-pointer"
-                :class="
-                  form.shoe_size === size
-                    ? 'bg-[#245842] border-[#183F2F] text-white shadow-md scale-105'
-                    : 'bg-white border-[#D8C7B0] text-[#1A241E] hover:bg-[#EFE8DC]'
-                "
-                @click="form.shoe_size = form.shoe_size === size ? '' : size"
-              >
-                {{ size }}
-              </button>
-            </div>
-          </div>
+          <SizeSelector
+            v-model="form.shoe_size"
+            label="Calzado (Número / Talla)"
+            :options="shoeSizeOptions"
+            placeholder="Ej: 35, 45, 46, etc."
+          />
         </div>
 
         <!-- PASO 2: GUSTOS Y ALERGIAS -->

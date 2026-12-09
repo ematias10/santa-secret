@@ -164,6 +164,8 @@ def _build_message(
         "",
         "Toca este link para ver a quién le regalas:",
         link,
+        "",
+        "*IMPORTANTE: Al entrar al link también podrás anotar tus tallas, gustos y qué regalo te gustaría recibir para ayudar a tu Amigo Secreto.*",
     ]
     if pin:
         lines += [
