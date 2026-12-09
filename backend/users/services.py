@@ -80,19 +80,29 @@ PIN_LOCK_MINUTES = 15
 
 def normalize_chilean_phone(raw_phone: str) -> str:
     """
-    Normaliza un celular chileno al formato `+569XXXXXXXX`.
-    Acepta variantes como `9 1234 5678`, `+56 9 1234 5678`, `56912345678` o `12345678`.
+    Normaliza un teléfono al formato internacional E.164 (`+...`).
+    - Si es chileno (ej: `9 1234 5678`, `12345678`, `+56 9 1234 5678`), lo normaliza a `+569XXXXXXXX`.
+    - Si incluye código de otro país (ej: `+54 9 11 1234 5678` de Argentina), acepta entre 8 y 15 dígitos (`+5491112345678`).
     """
-    digits = re.sub(r"\D", "", str(raw_phone or ""))
-    if digits.startswith("56") and len(digits) == 11:
-        digits = digits[2:]
-    if len(digits) == 8:
-        digits = f"9{digits}"
-    if len(digits) != 9 or not digits.startswith("9"):
-        raise ValidationError(
-            {"phone": f"El teléfono «{raw_phone}» no es un celular chileno válido (ej: 9 1234 5678)."}
-        )
-    return f"+56{digits}"
+    raw = str(raw_phone or "").strip()
+    digits = re.sub(r"\D", "", raw)
+
+    # Caso chileno explícito o local sin código de país
+    if raw.startswith("+56") or (not raw.startswith("+") and (len(digits) in (8, 9) or (digits.startswith("56") and len(digits) == 11))):
+        if digits.startswith("56") and len(digits) == 11:
+            digits = digits[2:]
+        if len(digits) == 8:
+            digits = f"9{digits}"
+        if len(digits) == 9 and digits.startswith("9"):
+            return f"+56{digits}"
+
+    # Caso internacional (ej: Argentina +54..., España +34..., USA +1...)
+    if 8 <= len(digits) <= 15:
+        return f"+{digits}"
+
+    raise ValidationError(
+        {"phone": f"El teléfono «{raw_phone}» no es válido. Usa formato chileno (9 1234 5678) o internacional con + (ej: +54 9 11 1234 5678)."}
+    )
 
 
 def regenerate_access_token(user: User) -> str:

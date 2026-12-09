@@ -367,12 +367,12 @@ async function handleCopyMessage(item: WhatsAppMessageItem) {
             v-model="singleForm.phone"
             type="tel"
             inputmode="tel"
-            placeholder="Ej: 9 1234 5678 o +56912345678"
+            placeholder="Ej: 9 1234 5678 o +54 9 11 1234 5678"
             required
             class="w-full px-3 py-2.5 rounded-xl bg-white border-2 border-[#D8C7B0] text-sm font-semibold focus:outline-none focus:border-[#245842]"
           />
           <span class="block text-[11px] font-medium text-[#4E5E55] mt-1">
-            Se guarda automáticamente con formato +56 9...
+            Chile: 9 1234 5678 (+56 automático). Otro país: incluye el + y código (ej: +54...).
           </span>
         </div>
 
