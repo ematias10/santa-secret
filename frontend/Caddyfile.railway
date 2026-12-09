@@ -1,0 +1,17 @@
+:{$PORT:80} {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy {$BACKEND_UPSTREAM:backend.railway.internal:8000}
+	}
+
+	handle /admin/* {
+		reverse_proxy {$BACKEND_UPSTREAM:backend.railway.internal:8000}
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

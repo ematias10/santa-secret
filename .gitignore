@@ -1,0 +1,36 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+db.sqlite3*
+.venv/
+venv/
+staticfiles/
+
+# Variables de entorno (mantener solo ejemplos)
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist
+dist/
+coverage/
+*.log
+npm-debug.log*
+
+# Sistema / IDE / Assets temporales
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+stitch-assets/
+
+

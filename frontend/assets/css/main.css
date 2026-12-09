@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #F8F5EE;
+    color: #1A241E;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Reglas estrictas para Material Symbols para que nunca se desplacen ni desborden */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  flex-shrink: 0 !important;
+  user-select: none;
+}
+
+/* Efectos táctiles y relieve con afordancia real */
+.btn-tactile-primary {
+  background-color: #245842;
+  color: #FFFFFF;
+  border: 2px solid #183F2F;
+  box-shadow: 0 4px 0 #143326, 0 6px 12px rgba(20, 51, 38, 0.25);
+  transition: all 0.15s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-tactile-primary:hover {
+  background-color: #1E4D39;
+}
+.btn-tactile-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #143326, 0 3px 6px rgba(20, 51, 38, 0.2);
+}
+
+.btn-tactile-danger {
+  background-color: #9E2A2B;
+  color: #FFFFFF;
+  border: 2px solid #751819;
+  box-shadow: 0 4px 0 #5A1112, 0 6px 12px rgba(117, 24, 25, 0.25);
+  transition: all 0.15s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-tactile-danger:hover {
+  background-color: #851F20;
+}
+.btn-tactile-danger:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #5A1112, 0 3px 6px rgba(117, 24, 25, 0.2);
+}
+
+.card-elevated {
+  background-color: #FFFFFF;
+  border: 2px solid #D8C7B0;
+  box-shadow: 0 4px 16px -2px rgba(26, 36, 30, 0.08), 0 2px 6px rgba(216, 199, 176, 0.35);
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 35% 30%, #C43B3D 0%, #9E2A2B 55%, #631213 100%);
+  border: 3px solid #821D1E;
+}
+
+.lined-paper-textarea {
+  background-color: #FCFAF5;
+  background-image: linear-gradient(transparent, transparent 29px, #D8C7B0 30px);
+  background-size: 100% 30px;
+  line-height: 30px;
+}

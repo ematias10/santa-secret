@@ -1,0 +1,95 @@
+"""Rutas de API para grupos de intercambio, invitaciones, sorteos y fichas de participantes."""
+from django.urls import path
+
+from groups.views import (
+    ExchangeGroupDetailAPIView,
+    ExchangeGroupListCreateAPIView,
+    ExecuteGroupDrawAPIView,
+    GroupApproveMemberAPIView,
+    GroupBulkMembersAPIView,
+    GroupExclusionCreateAPIView,
+    GroupMemberGiftProfileAPIView,
+    GroupMemberManageAPIView,
+    GroupMemberWhatsAppAPIView,
+    GroupMemberWhatsAppSentAPIView,
+    GroupWhatsAppMessagesAPIView,
+    JoinGroupByInviteAPIView,
+    MyAssignmentsAPIView,
+    MySecretSantaMatchAPIView,
+    PublicInvitePreviewAPIView,
+)
+
+urlpatterns = [
+    path("users/me/assignments/", MyAssignmentsAPIView.as_view(), name="user-me-assignments"),
+    path(
+        "groups/<uuid:group_id>/members/bulk/",
+        GroupBulkMembersAPIView.as_view(),
+        name="group-members-bulk",
+    ),
+    path(
+        "groups/<uuid:group_id>/members/<uuid:user_public_id>/",
+        GroupMemberManageAPIView.as_view(),
+        name="group-member-manage",
+    ),
+    path(
+        "groups/<uuid:group_id>/whatsapp-messages/",
+        GroupWhatsAppMessagesAPIView.as_view(),
+        name="group-whatsapp-messages",
+    ),
+    path(
+        "groups/<uuid:group_id>/whatsapp-messages/<uuid:user_public_id>/",
+        GroupMemberWhatsAppAPIView.as_view(),
+        name="group-member-whatsapp",
+    ),
+    path(
+        "groups/<uuid:group_id>/whatsapp-messages/<uuid:user_public_id>/sent/",
+        GroupMemberWhatsAppSentAPIView.as_view(),
+        name="group-member-whatsapp-sent",
+    ),
+    path(
+        "invites/<str:invite_token>/",
+        PublicInvitePreviewAPIView.as_view(),
+        name="invite-preview",
+    ),
+    path(
+        "invites/<str:invite_token>/join/",
+        JoinGroupByInviteAPIView.as_view(),
+        name="invite-join",
+    ),
+    path(
+        "groups/",
+        ExchangeGroupListCreateAPIView.as_view(),
+        name="group-list-create",
+    ),
+    path(
+        "groups/<uuid:group_id>/",
+        ExchangeGroupDetailAPIView.as_view(),
+        name="group-detail",
+    ),
+    path(
+        "groups/<uuid:group_id>/draw/",
+        ExecuteGroupDrawAPIView.as_view(),
+        name="group-draw",
+    ),
+    path(
+        "groups/<uuid:group_id>/exclusions/",
+        GroupExclusionCreateAPIView.as_view(),
+        name="group-exclusions",
+    ),
+    path(
+        "groups/<uuid:group_id>/members/<uuid:user_public_id>/approve/",
+        GroupApproveMemberAPIView.as_view(),
+        name="group-member-approve",
+    ),
+    path(
+        "groups/<uuid:group_id>/my-match/",
+        MySecretSantaMatchAPIView.as_view(),
+        name="group-my-match",
+    ),
+    path(
+        "groups/<uuid:group_id>/members/<uuid:user_public_id>/profile/",
+        GroupMemberGiftProfileAPIView.as_view(),
+        name="group-member-profile",
+    ),
+]
+
