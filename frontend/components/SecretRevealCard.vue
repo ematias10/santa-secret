@@ -81,11 +81,11 @@ function handleToggleReveal() {
 
       <!-- ESTADO REVELADO: Ficha Destacada con Datos Grandes -->
       <div v-else class="flex flex-col items-center w-full py-1 animate-in fade-in duration-300">
-        <div class="w-20 h-20 rounded-full p-1 bg-white border-4 border-[#C99742] shadow-md mb-2">
+        <div class="inline-flex items-center justify-center rounded-3xl p-1 bg-white border-4 border-[#C99742] shadow-md mb-2">
           <AvatarBadge
             :seed="match.receiver.avatar_seed"
             :name="match.receiver.name"
-            size="xl"
+            size="lg"
           />
         </div>
 

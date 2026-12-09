@@ -117,7 +117,7 @@ const isUserProfileRoute = computed(() => route.path.startsWith('/profile'))
             </NuxtLink>
             <NuxtLink
               to="/profile"
-              class="w-9 h-9 rounded-full overflow-hidden p-0.5 border-2 border-[#C99742] shadow-sm bg-white shrink-0 hover:scale-105 active:scale-95 transition-transform"
+              class="w-10 h-10 rounded-full flex items-center justify-center border-2 border-[#C99742] shadow-sm bg-white shrink-0 hover:scale-105 active:scale-95 transition-transform"
               title="Mi perfil de usuario"
             >
               <AvatarBadge
